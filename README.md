@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Code Formatter
 
-## Getting Started
+Paste code, get it formatted. Everything runs in the browser; the code is not sent to a server.
 
-First, run the development server:
+Live: <https://code-formatter-topaz.vercel.app>
+
+- JavaScript, TypeScript, JSON, CSS, SCSS, Less, HTML, Vue, Markdown, YAML and GraphQL, formatted with [Prettier](https://prettier.io).
+- Python, with a small line-based formatter of its own (`lib/python-format.ts`): indentation, spacing and blank lines only.
+- Prettier's main options: line width, tabs or spaces, semicolons, quotes, trailing commas and more.
+- "Minify" removes comments and whitespace, to save tokens when pasting into an AI. It is best-effort: check the result before running it.
+- Settings and recent snippets are kept in `localStorage`.
+
+Built with Next.js 16, React 19, TypeScript and Tailwind CSS 4.
+
+## Run
+
+Needs Node.js 20.9 or newer and [pnpm](https://pnpm.io).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm build    # production build
+pnpm start    # serve the build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+There are no environment variables and no tests.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/                            Home and about page
+components/code-formatter.tsx   The editor, options and history
+lib/format.ts                   Prettier setup per language
+lib/python-format.ts            Python formatter
+lib/minify.ts                   Minifiers per language
+```
